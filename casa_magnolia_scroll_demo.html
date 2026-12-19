@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Casa Magnolia — Experiencia floral</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#f3eee6;--ink:#28251f;--rose:#b87978;--muted:#c9c0b5}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--ink);color:var(--cream);font-family:"DM Sans",sans-serif}
+.hero{height:520vh;position:relative}.sticky{height:100svh;position:sticky;top:0;overflow:hidden;background:#3a302c}
+.scene{position:absolute;inset:0;opacity:0;transform:scale(1.08);transition:opacity .18s linear;will-change:opacity,transform}
+.scene img{width:100%;height:100%;object-fit:cover;filter:brightness(.73) saturate(.82)}
+.scene:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,18,16,.55),transparent 75%),linear-gradient(0deg,rgba(20,18,16,.48),transparent 55%)}
+.grain{pointer-events:none;position:absolute;inset:0;z-index:5;opacity:.12;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.45'/%3E%3C/svg%3E")}
+.nav{position:absolute;z-index:8;top:0;left:0;width:100%;padding:28px 5vw;display:flex;justify-content:space-between;align-items:center;font-size:10px;letter-spacing:.2em;text-transform:uppercase}
+.brand{font-family:"Playfair Display",serif;font-size:23px;letter-spacing:.02em;text-transform:none}.nav a{color:inherit;text-decoration:none;border-bottom:1px solid #ffffff70;padding-bottom:6px}
+.copy{position:absolute;z-index:7;left:9vw;bottom:15vh;max-width:700px}.eyebrow{font-size:10px;letter-spacing:.25em;text-transform:uppercase;margin:0 0 24px;color:#e3d4c6}
+h1,h2{font-family:"Playfair Display",serif;font-weight:400;letter-spacing:-.035em;margin:0}h1{font-size:clamp(52px,8.3vw,120px);line-height:.98;max-width:760px}h1 em,h2 em{font-weight:400;color:#e7b9ae}
+.sub{font-size:14px;line-height:1.7;max-width:370px;color:#eee4db;margin-top:27px}
+.scrollhint{position:absolute;z-index:7;right:5vw;bottom:7vh;display:flex;align-items:center;gap:12px;font-size:9px;letter-spacing:.2em;text-transform:uppercase;writing-mode:vertical-rl}
+.scrollhint i{height:55px;width:1px;background:#ffffff99;display:block}
+.progress{position:absolute;z-index:9;left:0;bottom:0;height:2px;background:#e6b6a9;width:0}
+.details{background:var(--cream);color:var(--ink);padding:150px 9vw 130px;position:relative}
+.detail-top{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:#8d7770;margin-bottom:35px}
+.details h2{font-size:clamp(40px,6vw,76px);line-height:1.08;max-width:850px}
+.detail-copy{max-width:440px;margin:30px 0 80px auto;font-size:14px;line-height:1.9;color:#6e655e}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:22px;max-width:1100px;margin:auto}
+.tile{position:relative;min-height:420px;overflow:hidden;background:#c9b8a9}.tile:nth-child(2){margin-top:110px}.tile img{width:100%;height:100%;min-height:420px;object-fit:cover;display:block;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}.tile:hover img{transform:scale(1.04)}
+.tile span{position:absolute;left:24px;bottom:22px;color:white;font-family:"Playfair Display",serif;font-size:28px;text-shadow:0 2px 15px #0008}
+.footer{background:#28251f;color:var(--cream);padding:70px 9vw;display:flex;justify-content:space-between;align-items:end;gap:30px}.footer h2{font-size:clamp(34px,5vw,60px)}.footer p{font-size:11px;letter-spacing:.12em;color:#bdb1a6}
+@media(max-width:650px){.hero{height:460vh}.nav{padding:22px 22px}.brand{font-size:20px}.nav .right{font-size:8px}.copy{left:24px;right:24px;bottom:18vh}h1{font-size:clamp(48px,14vw,76px)}.sub{font-size:13px;max-width:300px}.scrollhint{right:22px;bottom:5vh}.details{padding:100px 24px}.detail-copy{margin:26px 0 55px}.tiles{grid-template-columns:1fr;gap:16px}.tile,.tile img{min-height:330px}.tile:nth-child(2){margin-top:0}.footer{padding:55px 24px;display:block}.footer p{margin-top:35px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.scene{transition:none}.tile img{transition:none}}
+</style>
+</head>
+<body>
+<section class="hero" id="inicio">
+ <div class="sticky" id="stage">
+  <div class="scene"><img src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=2200&q=90" alt="Flores frescas en tonos suaves"></div>
+  <div class="scene"><img src="https://images.unsplash.com/photo-1520763185298-1b434c919102?auto=format&fit=crop&w=2200&q=90" alt="Ramo floral de colores delicados"></div>
+  <div class="scene"><img src="https://images.unsplash.com/photo-1525310072745-f49212b5ac6d?auto=format&fit=crop&w=2200&q=90" alt="Composición floral elegante"></div>
+  <div class="scene"><img src="https://images.unsplash.com/photo-1494972308805-463bc619d34e?auto=format&fit=crop&w=2200&q=90" alt="Flores en un ambiente natural"></div>
+  <div class="nav"><div class="brand">Casa Magnolia</div><div class="right">El arte de regalar flores</div><a href="#coleccion">Descubrir</a></div>
+  <div class="copy"><p class="eyebrow" id="eyebrow">Flores con intención · 01 / 04</p><h1 id="headline">Hay momentos<br>que merecen <em>florecer.</em></h1><p class="sub" id="description">Una forma delicada de decir lo que a veces las palabras no alcanzan.</p></div>
+  <div class="scrollhint"><i></i> Desliza para descubrir</div><div class="grain"></div><div class="progress" id="progress"></div>
+ </div>
+</section>
+<section class="details" id="coleccion">
+ <div class="detail-top">Casa Magnolia · Nuestra esencia</div>
+ <h2>Un detalle puede convertirse en <em>un recuerdo.</em></h2>
+ <p class="detail-copy">Diseñamos arreglos florales para acompañar historias, celebrar instantes y hacer especial lo cotidiano. Cada flor encuentra su lugar; cada ramo, su propia manera de hablar.</p>
+ <div class="tiles">
+  <div class="tile"><img src="https://images.unsplash.com/photo-1520763185298-1b434c919102?auto=format&fit=crop&w=1200&q=85" alt="Ramo floral"><span>Ramos que cuentan</span></div>
+  <div class="tile"><img src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=1200&q=85" alt="Flores de temporada"><span>Flores para sentir</span></div>
+ </div>
+</section>
+<footer class="footer"><h2>Haz que hoy<br><em>florezca.</em></h2><p>CASA MAGNOLIA · DEMOSTRACIÓN VISUAL</p></footer>
+<script>
+const hero=document.querySelector('.hero'), scenes=[...document.querySelectorAll('.scene')], headline=document.getElementById('headline'), eyebrow=document.getElementById('eyebrow'), desc=document.getElementById('description'), progress=document.getElementById('progress');
+const beats=[
+ ['Flores con intención · 01 / 04','Hay momentos<br>que merecen <em>florecer.</em>','Una forma delicada de decir lo que a veces las palabras no alcanzan.'],
+ ['La belleza de lo natural · 02 / 04','Cada flor<br>tiene su <em>lenguaje.</em>','Texturas, tonos y formas que se encuentran para crear algo irrepetible.'],
+ ['Hecho para emocionar · 03 / 04','Un gesto<br>que dice <em>todo.</em>','Porque regalar flores también es regalar tiempo, presencia y cariño.'],
+ ['Casa Magnolia · 04 / 04','Que tu historia<br>también <em>florezca.</em>','Descubre arreglos pensados para acompañar tus momentos especiales.']
+];
+let current=-1;
+function update(){
+ const rect=hero.getBoundingClientRect(), max=hero.offsetHeight-innerHeight, passed=Math.min(Math.max(-rect.top,0),max), p=max>0?passed/max:0;
+ const scaled=p*(scenes.length-1), idx=Math.min(Math.floor(scaled),scenes.length-1), local=scaled-idx;
+ scenes.forEach((s,i)=>{let opacity=i===idx?1-local*.18:i===idx+1?local:0;s.style.opacity=opacity;s.style.transform=`scale(${1.08-p*.045+(i===idx?local*.01:0)})`});
+ progress.style.width=(p*100)+'%';
+ if(idx!==current){current=idx;eyebrow.textContent=beats[idx][0];headline.innerHTML=beats[idx][1];desc.textContent=beats[idx][2];headline.animate([{opacity:.25,transform:'translateY(14px)'},{opacity:1,transform:'translateY(0)'}],{duration:650,easing:'cubic-bezier(.2,.7,.2,1)'})}
+}
+window.addEventListener('scroll',update,{passive:true});window.addEventListener('resize',update);update();
+</script>
+</body>
+</html>
