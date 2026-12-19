@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Casa Magnolia — Catálogo floral 3D</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap');
+:root{--ivory:#f6f1e9;--sage:#78836d;--forest:#394638;--rose:#c99491;--ink:#403b34}
+*{box-sizing:border-box}body{margin:0;background:var(--ivory);color:var(--ink);font-family:Manrope, sans-serif;overflow-x:hidden}
+header{height:82px;padding:0 clamp(22px,6vw,88px);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #d9d0c3;background:#f6f1e9eF;position:relative;z-index:5}
+.brand{font:600 27px 'Cormorant Garamond',serif;letter-spacing:.04em;color:var(--forest)}.brand small{display:block;font:9px Manrope;letter-spacing:.32em;text-transform:uppercase;color:var(--sage);margin-top:-3px}
+nav{display:flex;gap:28px;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#69665d}nav span:first-child{color:var(--forest);border-bottom:1px solid var(--rose);padding-bottom:7px}
+main{min-height:calc(100vh - 82px);position:relative;padding:46px 20px 30px;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#fffdf8 0%,#f6f1e9 55%,#eee6da 100%)}
+.intro{text-align:center;position:relative;z-index:3}.eyebrow{font-size:9px;letter-spacing:.32em;text-transform:uppercase;color:var(--sage)}h1{font:500 clamp(38px,5vw,61px)/.98 'Cormorant Garamond',serif;color:var(--forest);margin:12px 0 10px}.intro p{font-size:12px;color:#777166;margin:0}
+.stage{height:min(64vh,570px);min-height:420px;position:relative;perspective:1150px;display:flex;align-items:center;justify-content:center;touch-action:pan-y;cursor:grab;user-select:none}
+.stage.dragging{cursor:grabbing}
+.orbit{width:100%;height:100%;position:absolute;transform-style:preserve-3d;will-change:transform}
+.card{position:absolute;left:50%;top:50%;width:clamp(160px,17vw,220px);height:clamp(230px,27vw,300px);margin:-150px 0 0 -110px;border:7px solid #fffdf8;border-radius:3px;background:#ddd;box-shadow:0 20px 48px #4c46351c,0 3px 10px #4c46351c;overflow:hidden;backface-visibility:hidden;transform-style:preserve-3d;transition:filter .35s,box-shadow .35s}
+.card img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;filter:saturate(.88)}
+.card:after{content:"";position:absolute;inset:55% 0 0;background:linear-gradient(transparent,#171a13a8)}
+.card .name{position:absolute;z-index:1;bottom:15px;left:14px;right:10px;color:white;font:500 23px 'Cormorant Garamond',serif;text-shadow:0 1px 8px #0007}
+.card .tag{position:absolute;z-index:1;top:12px;left:12px;background:#f6f1e9e8;color:var(--forest);font-size:8px;letter-spacing:.16em;text-transform:uppercase;padding:7px 9px}
+.card.active{box-shadow:0 25px 65px #39463840,0 0 0 1px #fff}
+.controls{display:flex;align-items:center;justify-content:center;gap:18px;position:relative;z-index:3;margin-top:-5px}
+.ctrl{width:38px;height:38px;border:1px solid #c9c1b4;border-radius:50%;background:transparent;color:var(--forest);font-size:18px;cursor:pointer;transition:.2s}.ctrl:hover{background:var(--forest);color:white}
+.hint{font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:#8a8378}
+.detail{position:relative;z-index:3;text-align:center;margin:20px auto 0;max-width:440px;min-height:76px}
+.detail .kicker{font-size:9px;letter-spacing:.25em;text-transform:uppercase;color:var(--rose)}
+.detail h2{font:500 29px 'Cormorant Garamond',serif;color:var(--forest);margin:4px 0}
+.detail p{font-size:11px;color:#777166;margin:0 auto 13px;max-width:360px;line-height:1.6}
+.whatsapp{display:inline-block;text-decoration:none;background:var(--forest);color:#fff;padding:12px 22px;font-size:9px;letter-spacing:.16em;text-transform:uppercase;transition:.25s}
+.whatsapp:hover{background:#56634f;transform:translateY(-2px)}
+.note{position:absolute;bottom:18px;left:0;right:0;text-align:center;font-size:9px;color:#a39a8d;letter-spacing:.08em}
+.side-flower{position:absolute;color:#c9949140;font:180px 'Cormorant Garamond';pointer-events:none}.left{left:-25px;top:38%}.right{right:-20px;top:28%}
+@media(max-width:650px){header{height:70px}nav{gap:12px;font-size:8px}nav span:nth-child(2),nav span:nth-child(3){display:none}.stage{height:490px;min-height:430px}.card{width:170px;height:240px;margin:-120px 0 0 -85px}.side-flower{font-size:100px}.intro p{font-size:11px}.note{position:static;margin-top:22px}}
+@media(prefers-reduced-motion:reduce){.orbit{animation:none!important}.card,.ctrl,.whatsapp{transition:none}}
+</style>
+</head>
+<body>
+<header><div class="brand">Casa Magnolia<small>Flores con intención</small></div><nav><span>Catálogo</span><span>Nosotros</span><span>Contacto</span></nav></header>
+<main>
+<div class="side-flower left">✿</div><div class="side-flower right">❀</div>
+<section class="intro"><div class="eyebrow">Una selección especial</div><h1>Encuentra tu ramo ideal</h1><p>Explora nuestra colección y déjate llevar por las flores.</p></section>
+<div class="stage" id="stage" aria-label="Galería tridimensional de ramos. Arrastra para explorar.">
+<div class="orbit" id="orbit"></div>
+</div>
+<div class="controls"><button class="ctrl" id="prev" aria-label="Anterior">‹</button><span class="hint">Arrastra para explorar · giro automático</span><button class="ctrl" id="next" aria-label="Siguiente">›</button></div>
+<section class="detail"><div class="kicker">Ramo seleccionado</div><h2 id="detailName">Jardín de rosas</h2><p id="detailDesc">Una composición romántica de tonos suaves, creada para celebrar los momentos que importan.</p><a class="whatsapp" id="wa" href="#" target="_blank" rel="noopener">Solicitar por WhatsApp</a></section>
+<div class="note">PROTOTIPO VISUAL · NOMBRES E IMÁGENES DEMOSTRATIVOS</div>
+</main>
+<script>
+const items=[
+ {name:"Jardín de rosas",tag:"Romántico",desc:"Una composición romántica de tonos suaves, creada para celebrar los momentos que importan.",img:"https://images.unsplash.com/photo-1494972308805-463bc619d34e?auto=format&fit=crop&w=700&q=85"},
+ {name:"Dulce primavera",tag:"Temporada",desc:"Flores frescas y delicadas en una mezcla luminosa y natural.",img:"https://images.unsplash.com/photo-1520763185298-1b434c9197f?auto=format&fit=crop&w=700&q=85?auto=format&fit=crop&w=700&q=85"},
+ {name:"Rosa eterna",tag:"Favorito",desc:"Un ramo de presencia elegante, pensado para decir mucho sin palabras.",img:"https://images.unsplash.com/photo-1518895949257-7621c3c786d7?auto=format&fit=crop&w=700&q=85"},
+ {name:"Atardecer",tag:"Especial",desc:"Tonos cálidos y texturas suaves inspirados en la luz del atardecer.",img:"https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=700&q=85"},
+ {name:"Blanco magnolia",tag:"Elegante",desc:"Una selección serena y sofisticada de flores en tonos claros.",img:"https://images.unsplash.com/photo-1508610048659-a06b669e3321?auto=format&fit=crop&w=700&q=85"},
+ {name:"Pétalos de amor",tag:"Para regalar",desc:"Una combinación delicada para sorprender a alguien especial.",img:"https://images.unsplash.com/photo-1523438885200-e635ba2c371e?auto=format&fit=crop&w=700&q=85"},
+ {name:"Campo silvestre",tag:"Natural",desc:"Un arreglo de apariencia orgánica, fresco y lleno de movimiento.",img:"https://images.unsplash.com/photo-1494627687825-3afc9b6f7f?auto=format&fit=crop&w=700&q=85"}
+];
+const orbit=document.getElementById('orbit'),stage=document.getElementById('stage');
+let angle=0,dragging=false,lastX=0,velocity=0,selected=0,lastTime=performance.now();
+const cards=[];
+items.forEach((item,i)=>{
+ const c=document.createElement('article');c.className='card';
+ c.innerHTML=`<img src="${item.img}" alt="Ramo demostrativo ${item.name}" loading="lazy"><span class="tag">${item.tag}</span><div class="name">${item.name}</div>`;
+ c.addEventListener('click',()=>{selected=i;updateDetail();});
+ orbit.appendChild(c);cards.push(c);
+});
+function layout(){
+ const radius= Math.min(390, Math.max(245, stage.clientWidth*.34));
+ cards.forEach((c,i)=>{
+  const a=(i/items.length)*Math.PI*2+angle;
+  const x=Math.sin(a)*radius, z=Math.cos(a)*radius;
+  const scale=.72+((z+radius)/(2*radius))*.34;
+  const y=Math.sin(a*2)*12;
+  c.style.transform=`translate3d(${x}px,${y}px,${z}px) rotateY(${-a*180/Math.PI}deg) scale(${scale})`;
+  c.style.zIndex=String(Math.round(z+radius));
+  c.style.filter=`brightness(${.72+((z+radius)/(2*radius))*.28})`;
+  c.classList.toggle('active',i===selected);
+ });
+}
+function updateDetail(){
+ const it=items[selected];document.getElementById('detailName').textContent=it.name;
+ document.getElementById('detailDesc').textContent=it.desc;
+ document.getElementById('wa').href='https://wa.me/?text='+encodeURIComponent('Hola, me interesa el ramo '+it.name+'. ¿Me pueden dar más información?');
+ layout();
+}
+function animate(now){
+ const dt=Math.min(40,now-lastTime);lastTime=now;
+ if(!dragging){angle+=.00034*dt+velocity;velocity*=.94;if(Math.abs(velocity)<.00001)velocity=0;}
+ layout();requestAnimationFrame(animate);
+}
+stage.addEventListener('pointerdown',e=>{dragging=true;lastX=e.clientX;stage.classList.add('dragging');stage.setPointerCapture(e.pointerId)});
+stage.addEventListener('pointermove',e=>{if(!dragging)return;const dx=e.clientX-lastX;lastX=e.clientX;const delta=dx*.004;angle+=delta;velocity=delta*.12;layout()});
+function stopDrag(){dragging=false;stage.classList.remove('dragging')}
+stage.addEventListener('pointerup',stopDrag);stage.addEventListener('pointercancel',stopDrag);
+document.getElementById('prev').onclick=()=>{selected=(selected-1+items.length)%items.length;angle+=Math.PI*2/items.length;updateDetail()};
+document.getElementById('next').onclick=()=>{selected=(selected+1)%items.length;angle-=Math.PI*2/items.length;updateDetail()};
+updateDetail();requestAnimationFrame(animate);
+</script>
+</body></html>
